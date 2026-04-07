@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>入学式フォトフレーム</title>
+  <style>
+    body {
+      margin: 0;
+      text-align: center;
+      background: black;
+    }
+    video {
+      width: 100%;
+      height: auto;
+    }
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<video id="camera" autoplay playsinline></video>
+<img src="frame.png">
+
+<script>
+  const video = document.getElementById('camera');
+
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "environment" },
+    audio: false
+  })
+  .then(stream => {
+    video.srcObject = stream;
+  })
+  .catch(err => {
+    alert("カメラが使えません: " + err);
+  });
+</script>
+
+</body>
+</html>
